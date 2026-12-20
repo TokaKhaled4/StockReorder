@@ -1,0 +1,6 @@
+{
+  "Name": "StockReorder",
+  "ProjectType": "Process",
+  "Description": "Delta Trading low-stock reorder robot as a State Machine. Prepared by Toka Khaled, 19 Dec 2026.",
+  "MainFile": "Main.xaml"
+}
