@@ -87,7 +87,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Main robot. Reads Data\Stock.xlsx, finds low products, handles them one at a time, writes Data\Output\ReorderList.xlsx and logs a summary. " DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="633.6,728" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Main robot. Reads Data\Stock.xlsx, finds low products, handles them one at a time, writes Data\Output\ReorderList.xlsx and logs a summary. " DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="834.8000000000001,728" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Default="[&quot;Run completed normally&quot;]" Name="strRunMessage" />
       <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="boolStockReadOk" />
@@ -136,7 +136,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="DecideReorder.xaml" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Workflows\DecideReorder.xaml">
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Decide Reorder" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Workflows\DecideReorder.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
                       <OutArgument x:TypeArguments="x:String" x:Key="out_strStatus">[strStatus]</OutArgument>
                       <OutArgument x:TypeArguments="x:Decimal" x:Key="out_decCost">[decCost]</OutArgument>
@@ -198,7 +198,7 @@
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <av:Point x:Key="ShapeLocation">883,130</av:Point>
-            <av:Size x:Key="ShapeSize">150.4,60</av:Size>
+            <av:Size x:Key="ShapeSize">20,20</av:Size>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
@@ -206,7 +206,7 @@
           <Transition DisplayName="More low products waiting" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_8">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <av:PointCollection x:Key="ConnectorLocation">883,172 711,172</av:PointCollection>
+                <av:PointCollection x:Key="ConnectorLocation">883,144 853,144 853,172 711,172</av:PointCollection>
                 <x:Int32 x:Key="SrcConnectionPointIndex">53</x:Int32>
                 <x:Int32 x:Key="DestConnectionPointIndex">52</x:Int32>
               </scg:Dictionary>
@@ -279,7 +279,7 @@
                   <Transition DisplayName="Product picked" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_10">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <av:PointCollection x:Key="ConnectorLocation">711,157 883,157</av:PointCollection>
+                        <av:PointCollection x:Key="ConnectorLocation">711,157 741,157 741,139 883,139</av:PointCollection>
                         <x:Int32 x:Key="SrcConnectionPointIndex">32</x:Int32>
                         <x:Int32 x:Key="DestConnectionPointIndex">33</x:Int32>
                       </scg:Dictionary>
@@ -322,13 +322,13 @@
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="WriteReorderList.xaml" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Workflows\WriteReorderList.xaml">
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Write Reorder List" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="Workflows\WriteReorderList.xaml">
                                       <ui:InvokeWorkflowFile.Arguments>
                                         <InArgument x:TypeArguments="x:String" x:Key="in_strOutputFilePath">[strOutputFilePath]</InArgument>
                                         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtReorderList">[dtReorderList]</InArgument>
                                       </ui:InvokeWorkflowFile.Arguments>
                                     </ui:InvokeWorkflowFile>
-                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LogSummary.xaml" sap:VirtualizedContainerService.HintSize="616,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Workflows\LogSummary.xaml">
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Log Summary" sap:VirtualizedContainerService.HintSize="616,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Workflows\LogSummary.xaml">
                                       <ui:InvokeWorkflowFile.Arguments>
                                         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtReorderList">[dtReorderList]</InArgument>
                                       </ui:InvokeWorkflowFile.Arguments>
@@ -366,7 +366,7 @@
           <Transition DisplayName="Last product handled" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_9">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <av:PointCollection x:Key="ConnectorLocation">958.2,190 958.2,260 715.4,260</av:PointCollection>
+                <av:PointCollection x:Key="ConnectorLocation">893,150 893,260 715.4,260</av:PointCollection>
                 <x:Int32 x:Key="SrcConnectionPointIndex">39</x:Int32>
                 <x:Int32 x:Key="DestConnectionPointIndex">36</x:Int32>
               </scg:Dictionary>
@@ -399,7 +399,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:LogMessage>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="PrepareOutputFolder.xaml" sap:VirtualizedContainerService.HintSize="753.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\PrepareOutputFolder.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Prepare Output Folder" sap:VirtualizedContainerService.HintSize="753.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\PrepareOutputFolder.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <scg:Dictionary x:TypeArguments="x:String, Argument" />
               </ui:InvokeWorkflowFile.Arguments>
@@ -410,7 +410,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:InvokeWorkflowFile>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="BuildReorderTable.xaml" sap:VirtualizedContainerService.HintSize="753.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\BuildReorderTable.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Build Reorder Table" sap:VirtualizedContainerService.HintSize="753.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\BuildReorderTable.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtReorderList">[dtReorderList]</OutArgument>
               </ui:InvokeWorkflowFile.Arguments>
@@ -438,7 +438,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ReadStock.xaml" sap:VirtualizedContainerService.HintSize="684.8,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\ReadStock.xaml">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Read Stock" sap:VirtualizedContainerService.HintSize="684.8,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\ReadStock.xaml">
                       <ui:InvokeWorkflowFile.Arguments>
                         <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolStockFileFound">[boolStockFileFound]</OutArgument>
                         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtStock">[dtStock]</OutArgument>
@@ -459,7 +459,7 @@
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="FindLowProducts.xaml" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Workflows\FindLowProducts.xaml">
+                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Find Low Products" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Workflows\FindLowProducts.xaml">
                               <ui:InvokeWorkflowFile.Arguments>
                                 <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtLowProducts">[dtLowProducts]</OutArgument>
                                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtStock">[dtStock]</InArgument>
