@@ -101,20 +101,20 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Writes the reorder table to the output Excel file with headers. Args: in_dtReorderList (DataTable), in_strOutputFilePath (String). " DisplayName="Write Reorder List" sap:VirtualizedContainerService.HintSize="494.40000000000003,302.8566666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Writes the reorder table to the output Excel file with headers. Args: in_dtReorderList (DataTable), in_strOutputFilePath (String). " DisplayName="Write Reorder List" sap:VirtualizedContainerService.HintSize="451.2,733.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ueab:ExcelApplicationCard DisplayName="Open Output Workbook" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="[in_strOutputFilePath]">
+    <ueab:ExcelApplicationCard DisplayName="Open Output Workbook" sap:VirtualizedContainerService.HintSize="451.2,500" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="[in_strOutputFilePath]">
       <ueab:ExcelApplicationCard.Body>
         <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,272" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Write Reorder Steps" sap:VirtualizedContainerService.HintSize="449.6,272" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -126,11 +126,11 @@
       </ueab:ExcelApplicationCard.Body>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ueab:ExcelApplicationCard>
-    <ui:LogMessage DisplayName="Log Reorder List Written" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ReorderList.xlsx written with &quot; &amp; in_dtReorderList.Rows.Count.ToString &amp; &quot; rows&quot;]" />
+    <ui:LogMessage DisplayName="Log Reorder List Written" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;ReorderList.xlsx written with &quot; &amp; in_dtReorderList.Rows.Count.ToString &amp; &quot; rows&quot;]" />
   </Sequence>
 </Activity>
